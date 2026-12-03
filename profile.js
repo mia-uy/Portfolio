@@ -24,7 +24,7 @@ const PROFILE = {
   qrTagline: "embedded · HMI · technical writing",  // small third line on the QR card. Empty hides it.
   photo: "photo.jpg",   // when you have it: "photo.jpg" (save the image next to index.html). Empty shows your initials.
   resume: "",  // when you have it: "resume.pdf" (save the file next to index.html). Empty hides the button.
-  siteUrl: "", // after Vercel gives you your address, e.g. "https://christian-agustin.vercel.app". Empty = the address the page is opened on.
+  siteUrl: "https://appraisal-portfolio.vercel.app", // after Vercel gives you your address, e.g. "https://christian-agustin.vercel.app". Empty = the address the page is opened on.
 
   links: [
     { label: "GitHub", url: "https://github.com/mia-uy" },

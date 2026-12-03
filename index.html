@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="theme-color" content="#EEF2F2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230E2B36%22/><path d=%22M50 50 L50 6 A44 44 0 0 1 94 50Z%22 fill=%22%235FE3B4%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Serif+4:wght@400;600&display=swap">
+<style>
+:root{--paper:#EEF2F2;--ink:#12262F;--muted:#4A5E67;--line:#C5D2D5;--screen:#0E2B36;--trace:#5FE3B4;--signal:#C2410C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.brand,.role,.btn{font-family:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
+a{color:var(--signal)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+p{max-width:62ch;margin:0 0 16px}
+.sub{color:var(--muted);font-size:.95rem}
+
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-top:22px}
+.brand{font-size:1.25rem;color:var(--ink);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;padding:0;list-style:none;font-size:.95rem}
+nav ul a{color:var(--muted);text-decoration:none}
+nav ul a:hover{color:var(--signal)}
+
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:56px 0 0}
+h1{font-size:clamp(2.6rem,7vw,4.2rem);line-height:1.02;margin:0 0 12px}
+.role{font-size:1.35rem;margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{font-size:1rem;letter-spacing:0;padding:11px 20px;border-radius:6px;border:2px solid var(--signal);color:var(--signal);background:transparent;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--signal);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.scope{position:relative;aspect-ratio:1;width:100%;max-width:320px;justify-self:end;border-radius:50%;overflow:hidden;
+  background:repeating-radial-gradient(circle closest-side,transparent 0 24%,rgba(95,227,180,.28) 24% 25%),var(--screen);
+  box-shadow:0 0 0 8px #1b4452,inset 0 0 40px rgba(0,0,0,.45)}
+.scope::before{content:"";position:absolute;inset:0;background:conic-gradient(transparent 0 290deg,rgba(95,227,180,.6) 360deg);animation:sweep 5s linear infinite}
+.face{position:absolute;inset:20%;border-radius:50%;overflow:hidden;background:#143B4A;color:var(--trace);display:grid;place-items:center;font:700 2.6rem "Bricolage Grotesque",system-ui,sans-serif;box-shadow:0 0 0 3px rgba(95,227,180,.5)}
+.face img{width:100%;height:100%;object-fit:cover}
+.scope i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--trace);box-shadow:0 0 12px var(--trace);opacity:.12;animation:ping 5s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes ping{0%{opacity:1}60%,100%{opacity:.12}}
+
+section{padding-top:72px}
+h2{font-size:1.5rem;margin:0 0 20px}
+h3{font-size:1.15rem;margin:0 0 4px}
+.item{display:grid;grid-template-columns:1fr 1.6fr;gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item p{margin:0 0 8px}
+.points{margin:0;padding-left:1.1em}
+.points li{margin-bottom:6px}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none}
+.item .links{margin-top:10px}
+.thumb{display:block;width:max-content;max-width:100%;line-height:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.thumb img{display:block;max-width:100%;max-height:170px}
+.shot{margin-bottom:12px}
+.shot img{max-height:260px}
+
+.scan{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
+.scan .actions{margin-top:0}
+.bezel{border:9px solid var(--screen);border-radius:16px;background:#fff;line-height:0}
+.card{display:block;width:100%;max-width:300px;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.url{word-break:break-all;color:var(--muted);font-size:.95rem}
+footer{padding:72px 0 40px;color:var(--muted);font-size:.95rem}
+
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr}
+  .scope{justify-self:start;max-width:240px}
+  .item{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .scope::before,.scope i{animation:none}
+  .scope i{opacity:1}
+}
+@media print{
+  :root{--paper:#fff}
+  nav,.actions,.scope,#scan,footer{display:none}
+  body{font-size:11pt}
+  .hero{grid-template-columns:1fr;padding-top:0}
+  section{padding-top:28px}
+  .item{break-inside:avoid}
+  a{color:inherit}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;color:#555}
+}
+</style>
+</head>
+<body>
+<noscript>This page needs JavaScript to show its content.</noscript>
+<div class="wrap">
+<header>
+  <nav aria-label="Main">
+    <a class="brand" id="brand" href="#top"></a>
+    <ul id="nav-links"></ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div>
+      <h1 id="name"></h1>
+      <p class="role" id="role"></p>
+      <p id="summary"></p>
+      <p class="sub" id="where"></p>
+      <div class="actions" id="actions"></div>
+    </div>
+    <div class="scope" aria-hidden="true">
+      <div class="face" id="face"></div>
+      <i style="left:75.7%;top:19.4%;animation-delay:.56s"></i>
+      <i style="left:70%;top:84.6%;animation-delay:2.08s"></i>
+      <i style="left:12.4%;top:63.7%;animation-delay:3.47s"></i>
+    </div>
+  </div>
+
+  <div id="sections"></div>
+
+  <section id="scan">
+    <h2>Scan to open this portfolio</h2>
+    <div class="scan">
+      <canvas id="card" class="card" width="1200" height="1600" role="img" aria-label="QR code card that opens this portfolio"></canvas>
+      <canvas id="qr" hidden></canvas>
+      <div>
+        <p>Point a phone camera at the code to open this portfolio.</p>
+        <p class="url" id="qr-url"></p>
+        <div class="actions">
+          <button class="btn fill" id="dl" type="button">Download QR card</button>
+          <button class="btn" id="dl2" type="button">Download QR only</button>
+          <button class="btn" id="copy" type="button">Copy link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+</div>
+
+<script src="profile.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const P = PROFILE;
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  kids.flat().filter(Boolean).forEach((k) => n.append(k));
+  return n;
+};
+const text = (t, cls = "") => el("p", { textContent: t, className: cls });
+const links = (list = []) => list.length
+  ? el("ul", { className: "links" }, list.map((l) => el("li", {}, el("a", {
+      href: l.url, textContent: l.label,
+      target: l.url.startsWith("mailto:") ? "" : "_blank", rel: "noopener" }))))
+  : null;
+const item = (title, sub, body) => el("article", { className: "item" },
+  el("div", {}, el("h3", { textContent: title }), [].concat(sub).filter(Boolean).map((s) => text(s, "sub"))),
+  el("div", {}, body));
+
+// Header and hero
+document.title = P.name + " – " + P.title;
+$("#brand").textContent = P.name;
+$("#name").textContent = P.name;
+$("#role").textContent = P.title;
+$("#summary").textContent = P.summary;
+$("#where").textContent = P.location || "";
+$("#where").hidden = !P.location;
+$("#foot").textContent = "© " + new Date().getFullYear() + " " + P.name;
+
+const face = $("#face");
+if (P.photo) face.append(el("img", { src: P.photo, alt: "" }));
+else face.textContent = P.name.split(/[\s-]+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
+const actions = $("#actions");
+if (P.resume) actions.append(el("a", { className: "btn fill", href: P.resume, download: "", textContent: "Download résumé" }));
+actions.append(el("a", { className: "btn" + (P.resume ? "" : " fill"), href: "mailto:" + P.email, textContent: "Email me" }));
+actions.append(el("button", { className: "btn", type: "button", textContent: "Print or save as PDF", onclick: () => print() }));
+
+// Sections (an empty list in profile.js hides the section)
+const nav = [];
+function add(id, title, list, row) {
+  if (!list || !list.length) return;
+  nav.push([id, title]);
+  $("#sections").append(el("section", { id }, el("h2", { textContent: title }), list.map(row)));
+}
+add("projects", "Projects", P.projects, (p) => item(p.name, p.tech, [
+  p.image && el("a", { className: "thumb shot", href: p.image, target: "_blank", rel: "noopener" },
+    el("img", { src: p.image, alt: "Photo of " + p.name, loading: "lazy" })),
+  text(p.description), links(p.links)]));
+add("achievements", "Achievements", P.achievements, (a) => item(a.title, a.date, [text(a.detail), links(a.links)]));
+add("experience", "Experience", P.experience, (x) => item(x.role, [x.org, x.dates],
+  [el("ul", { className: "points" }, (x.points || []).map((t) => el("li", { textContent: t }))), links(x.links)]));
+add("skills", "Skills", P.skills, (s) => item(s.group, "", text(s.items)));
+add("education", "Education", P.education, (e) => item(e.school, e.dates, text(e.program)));
+add("certifications", "Certifications", P.certifications, (c) => item(c.name, [c.issuer, c.date], [
+  c.image && el("a", { className: "thumb", href: c.image, target: "_blank", rel: "noopener" },
+    el("img", { src: c.image, alt: "Certificate: " + c.name, loading: "lazy" })),
+  links(c.links),
+]));
+
+$("#sections").append(el("section", { id: "contact" }, el("h2", { textContent: "Contact" }),
+  links([{ label: P.email, url: "mailto:" + P.email }, ...(P.links || [])])));
+nav.push(["contact", "Contact"], ["scan", "Scan"]);
+$("#nav-links").append(...nav.map(([id, t]) => el("li", {}, el("a", { href: "#" + id, textContent: t }))));
+
+// QR code and QR card
+const target = P.siteUrl || location.origin + location.pathname;
+const canvas = $("#qr");
+const card = $("#card");
+$("#qr-url").textContent = target;
+
+function makeQR(value) {
+  const qr = qrcode(0, "M");
+  qr.addData(value);
+  qr.make();
+  return qr;
+}
+function drawQR(value, size = 1024, quiet = 4) {
+  const qr = makeQR(value);
+  const n = qr.getModuleCount();
+  const cell = Math.floor(size / (n + quiet * 2));
+  const px = cell * (n + quiet * 2);
+  canvas.width = canvas.height = px;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, px, px);
+  ctx.fillStyle = "#000";
+  for (let r = 0; r < n; r++)
+    for (let c = 0; c < n; c++)
+      if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+}
+function drawCard() {
+  const ctx = card.getContext("2d"), W = 1200, H = 1600, cx = W / 2;
+  const sans = '"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif';
+  const plain = 'system-ui, "Segoe UI", Arial, sans-serif';
+  const mono = 'ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace';
+  ctx.fillStyle = "#0A1C24";
+  ctx.fillRect(0, 0, W, H);
+  for (let x = 700; x < W; x += 32)
+    for (let y = 0; y < 560; y += 32) {
+      const a = 0.2 * ((x - 700) / 500) * (1 - y / 560);
+      ctx.fillStyle = "rgba(95,227,180," + a.toFixed(3) + ")";
+      ctx.fillRect(x, y, 4, 4);
+    }
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  const line = (t, y, size, weight, fam, color) => {
+    if (!t) return;
+    ctx.fillStyle = color;
+    do { ctx.font = weight + " " + size + "px " + fam; size -= 2; }
+    while (ctx.measureText(t).width > 1020 && size > 16);
+    ctx.fillText(t, cx, y);
+  };
+  ctx.fillStyle = "#5FE3B4";
+  ctx.fillRect(cx - 40, 110, 80, 6);
+  line(P.name, 215, 84, 700, sans, "#FFFFFF");
+  line(P.qrSubtitle, 300, 38, 400, plain, "#9FB4BB");
+  line(P.qrTagline, 358, 28, 400, mono, "#5FE3B4");
+
+  const px0 = 154, py0 = 430, box = 892, rad = 40;
+  ctx.fillStyle = "#fff";
+  ctx.beginPath();
+  ctx.moveTo(px0 + rad, py0);
+  ctx.arcTo(px0 + box, py0, px0 + box, py0 + box, rad);
+  ctx.arcTo(px0 + box, py0 + box, px0, py0 + box, rad);
+  ctx.arcTo(px0, py0 + box, px0, py0, rad);
+  ctx.arcTo(px0, py0, px0 + box, py0, rad);
+  ctx.fill();
+  const qr = makeQR(target), n = qr.getModuleCount();
+  const cell = Math.floor(box / (n + 8)), size = cell * n;
+  const ox = px0 + Math.floor((box - size) / 2), oy = py0 + Math.floor((box - size) / 2);
+  ctx.fillStyle = "#000";
+  for (let r = 0; r < n; r++)
+    for (let c = 0; c < n; c++)
+      if (qr.isDark(r, c)) ctx.fillRect(ox + c * cell, oy + r * cell, cell, cell);
+
+  line("scan to open my portfolio", 1420, 46, 400, plain, "#FFFFFF");
+  line(target.replace(/^https?:\/\//, "").replace(/\/$/, ""), 1485, 34, 400, mono, "#9FB4BB");
+}
+function renderCard() {
+  try { drawCard(); } catch { card.hidden = true; $("#dl").disabled = true; }
+}
+try { drawQR(target); }
+catch { $("#dl2").disabled = true; }
+renderCard();
+if (document.fonts) document.fonts.load('700 84px "Bricolage Grotesque"').then(renderCard, () => {});
+
+const save = (c, name) => el("a", { href: c.toDataURL("image/png"), download: name }).click();
+$("#dl").onclick = () => save(card, "portfolio-qr-card.png");
+$("#dl2").onclick = () => save(canvas, "portfolio-qr.png");
+$("#copy").onclick = async (e) => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(target); b.textContent = "Copied"; }
+  catch { b.textContent = "Copy failed"; }
+  setTimeout(() => (b.textContent = "Copy link"), 1600);
+};
+</script>
+</body>
+</html>
